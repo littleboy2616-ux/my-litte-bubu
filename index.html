@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Place for Daisy</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #faeee9;
+  color: #563e42;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 22px;
+  text-align: center;
+  background:
+    radial-gradient(circle at top, #fff8f4, transparent 65%),
+    #faeee9;
+}
+
+.small {
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: #a57d7c;
+}
+
+h1 {
+  font-size: clamp(40px, 11vw, 65px);
+  font-weight: normal;
+  margin: 24px 0;
+  line-height: 1.1;
+}
+
+h1 span {
+  color: #b96f79;
+  font-style: italic;
+}
+
+p {
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+button {
+  background: #9d626c;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 15px 25px;
+  margin-top: 25px;
+  cursor: pointer;
+  font-size: 15px;
+  font-family: inherit;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.04);
+}
+
+.heart {
+  font-size: 30px;
+  margin: 20px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.2); }
+}
+
+.section {
+  padding: 75px 23px;
+  text-align: center;
+}
+
+.section h2 {
+  font-size: 32px;
+  font-weight: normal;
+  margin-bottom: 25px;
+}
+
+.card {
+  max-width: 550px;
+  margin: 25px auto;
+  background: rgba(255,255,255,.55);
+  padding: 30px 23px;
+  border-radius: 22px;
+  border: 1px solid #ecd9d1;
+}
+
+.hidden {
+  display: none;
+}
+
+.reasons {
+  display: grid;
+  gap: 12px;
+  max-width: 500px;
+  margin: auto;
+}
+
+.reason {
+  background: #fff8f4;
+  padding: 20px;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.reason:hover {
+  transform: translateY(-3px);
+}
+
+.reason p {
+  display: none;
+  margin-top: 12px;
+  color: #9d626c;
+}
+
+.reason.active p {
+  display: block;
+}
+
+#letter {
+  text-align: left;
+  white-space: pre-line;
+}
+
+.footer {
+  padding: 45px 20px;
+  text-align: center;
+  background: #ead5ce;
+}
+
+#surprise {
+  font-size: 23px;
+  line-height: 1.8;
+  color: #9d626c;
+}
+
+.photo {
+  width: 100%;
+  max-width: 330px;
+  height: auto;
+  border-radius: 18px;
+  margin: 20px auto;
+  display: block;
+}
+
+#memories {
+  scroll-margin-top: 20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+  <div class="small">A little something for you</div>
+
+  <div class="heart">♡</div>
+
+  <h1>Dear <span>Daisy</span>,</h1>
+
+  <p>
+    I made a little corner of this world<br>
+    that belongs to a thought of you.
+  </p>
+
+  <button onclick="openPage()">
+    Open your little surprise ♡
+  </button>
+</section>
+
+<div id="main" class="hidden">
+
+<section class="section">
+  <div class="small">A little reminder</div>
+  <h2>You are more than you know.</h2>
+
+  <div class="card">
+    <p>
+      Sometimes I don't say enough.
+      Sometimes I don't express enough.
+      But there are feelings that don't
+      disappear just because I fail to
+      express them perfectly.
+    </p>
+  </div>
+</section>
+
+<section class="section" id="memories">
+  <div class="small">Our little world</div>
+  <h2>Some moments I keep.</h2>
+
+  <p>
+    Every ordinary moment with you
+    has a way of becoming something
+    I want to remember.
+  </p>
+
+  <!-- Add your photos here.
+       Replace PHOTO_LINK with a photo URL. -->
+
+  <!--
+  <img class="photo" src="PHOTO_LINK">
+  -->
+</section>
+
+<section class="section">
+  <div class="small">If you ever wonder</div>
+  <h2>Here are a few reasons.</h2>
+
+  <div class="reasons">
+
+    <div class="reason" onclick="toggle(this)">
+      01. Tap this ♡
+      <p>Your presence makes ordinary days feel less ordinary.</p>
+    </div>
+
+    <div class="reason" onclick="toggle(this)">
+      02. Tap this ♡
+      <p>I love the little things about you that you don't even notice.</p>
+    </div>
+
+    <div class="reason" onclick="toggle(this)">
+      03. Tap this ♡
+      <p>You have your own place in my heart that no one else can fill.</p>
+    </div>
+
+    <div class="reason" onclick="toggle(this)">
+      04. Tap this ♡
+      <p>Even on difficult days, I still want us to understand each other.</p>
+    </div>
+
+    <div class="reason" onclick="toggle(this)">
+      05. Tap this ♡
+      <p>Because being loved by you is something I never want to take for granted.</p>
+    </div>
+
+    <div class="reason" onclick="toggle(this)">
+      06. Tap this ♡
+      <p>There is still so much I want to experience with you.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="section">
+  <div class="small">Read this slowly</div>
+  <h2>A letter for you.</h2>
+
+  <div class="card" id="letter">
+My Bubu,
+
+I know that sometimes I fail to show my love in the ways you wish I would. I know there are things you expect from me and there are times when I don't understand them properly.
+
+But I never want you to mistake my inability to express something for an absence of love.
+
+I'm not the most perfect boyfriend, and I don't want to pretend to be one. I want to become someone who understands you better, listens to you better and makes you feel loved without you having to ask every single time.
+
+I don't want us to be a relationship where we only count the things that went wrong. I want us to create little moments, laugh, understand each other and make memories that we both cherish.
+
+I may not always know the perfect thing to do, but I want to learn. Not because I'm scared of losing an argument, but because you matter to me.
+
+And if I could choose one thing to remind you today, it would be this:
+
+You are not an obligation in my life.
+You are someone I choose.
+
+With love,
+Your boy ♡
+  </div>
+</section>
+
+<section class="section">
+  <div class="small">One last thing</div>
+  <h2>Do you know?</h2>
+
+  <button onclick="showSurprise()">
+    One last surprise ♡
+  </button>
+
+  <div class="card hidden" id="surprise">
+    If I could make one wish,<br>
+    it wouldn't be for a perfect us.<br><br>
+    It would be for a us that keeps
+    understanding, forgiving, laughing
+    and choosing each other.<br><br>
+    I love you, Bubu. ♡
+  </div>
+</section>
+
+<footer class="footer">
+  <p>Made with love, just for Daisy.</p>
+  <div class="heart">♡</div>
+  <p>Some things don't need an audience.</p>
+</footer>
+
+</div>
+
+<script>
+function openPage() {
+  document.getElementById("main").classList.remove("hidden");
+  document.getElementById("main").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function toggle(el) {
+  el.classList.toggle("active");
+}
+
+function showSurprise() {
+  let s = document.getElementById("surprise");
+  s.classList.remove("hidden");
+  s.scrollIntoView({behavior: "smooth"});
+}
+</script>
+
+</body>
+</html>
